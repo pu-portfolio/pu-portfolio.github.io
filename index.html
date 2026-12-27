@@ -52,10 +52,6 @@ header img,dialog img[src="boards-1.jpg"]{filter:url(#honey)}
 section>p{width:100%;margin-block:.85em}article>*,.bio>*{min-width:0}article li,.bio p{font-size:clamp(.9rem,.81rem + .35vw,1.125rem)}
 @media(min-width:721px) and (max-width:1040px){article{grid-template-columns:30% minmax(0,1fr);gap:6px 4%}article>div{grid-column:2;grid-row:1/3}article h3{grid-column:1}article{grid-template-rows:auto 1fr}}
 @media(min-width:1800px){section>p{max-width:82em}}
-#p7 #r8{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:clamp(135px,min(19vw,23vh),300px);align-items:start}
-#p7 #r8 button{width:100%;min-width:0}
-#p7 #r8 img{aspect-ratio:4/5;object-fit:contain;margin-bottom:4px}
-@media(max-width:720px){#p7 #r8{grid-auto-columns:min(42vw,25vh)}}
 #p16 #r16{align-items:flex-start}
 #p16 #r16 img{aspect-ratio:3/4;object-fit:contain}
 #r15{align-items:flex-start}#r15 img{aspect-ratio:3/4;object-fit:contain}#r15 small{font-size:15px;font-weight:500}
@@ -142,7 +138,7 @@ for(const [id,title,notes] of raf){
  if(notes.length)pics[id]=notes.map(note=>{
  if(serial===93)serial++
  const f='raf24-'+String(++serial).padStart(3,'0')+'.jpg'
- originalNames[f]='img/'+note+'.jpg'
+ originalNames[f]='img/'+(id===7||id===8?title:note)+'.jpg'
  return f
  })
 }
