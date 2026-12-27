@@ -58,6 +58,7 @@ section>p{width:100%;margin-block:.85em}article>*,.bio>*{min-width:0}article li,
 @media(max-width:720px){#p7 #r8{grid-auto-columns:min(42vw,25vh)}}
 #p16 #r16{align-items:flex-start}
 #p16 #r16 img{aspect-ratio:3/4;object-fit:contain}
+#r15{align-items:flex-start}#r15 img{aspect-ratio:3/4;object-fit:contain}#r15 small{font-size:15px;font-weight:500}
 </style>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="signature" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1 0 0 0 0 .81 0 0 0 0 .38 -1.25 0 0 0 1.15"/></filter><filter id="honey" color-interpolation-filters="sRGB"><feColorMatrix values="1.28 -.28 0 0 0  .86 .14 0 0 0  .14 -.14 1 0 0  0 0 0 1 0"/></filter></defs></svg><nav><b><a class=brand href="#" aria-label="濮家捷 首页"><span class=mark><img src="signature.jpg" alt=""></span><span>PU JIAJIE</span>濮家捷</a></b><a href="#cv">个人简历</a><a href="#p2">牛仔裤</a><a href="#p4">企划趋势</a><a href="#p7">品牌成衣</a><a href="#p27">印花项目</a><a href="#p31">设计研究</a><span class="contact"><a href="tel:+8618962526841">手机 / 电话　189 6252 6841</a><a href="mailto:superpusupu@gmail.com">superpusupu@gmail.com</a></span></nav>
 <header><button onclick="show(1,-1)"><img src="boards-1.jpg" alt="濮家捷 · 服装设计作品集原版封面"></button></header><div class="contact covercontact"><strong>MENSWEAR　/　DENIM</strong></div>
@@ -94,8 +95,10 @@ let [code,desc,qty]=orders[styleCodes[i][Math.floor(j/2)]]
 return `<span class="order"><span>${desc}</span><span class="sku">${code}</span><span class="qty">${i===42||i===44?'补单数量':'订单数量'} <b>${qty.toLocaleString('en-US')} 条</b></span></span>`
 }
 function styleLabel(i,j){return '款号 '+styleCodes[i][Math.floor(j/2)]+' · '+(j%2?'背面':'正面')}
+const artistNames={"raf-star-01.png": "于文文", "raf-star-02.jpg": "于文文", "raf-star-03.jpg": "于文文", "raf-star-04.jpg": "付辛博", "raf-star-05.jpg": "何与", "raf-star-06.jpg": "何与", "raf-star-07.jpg": "何与", "raf-star-08.jpg": "何与", "raf-star-09.jpg": "侯明昊", "raf-star-10.jpg": "刘也", "raf-star-11.jpg": "刘也", "raf-star-12.jpg": "刘学义", "raf-star-13.jpg": "刘炫廷", "raf-star-14.jpg": "刘耀文", "raf-star-15.png": "刘耀文", "raf-star-16.jpg": "唐九洲", "raf-star-17.jpg": "宋亚轩", "raf-star-18.jpg": "张胜希", "raf-star-19.jpg": "张远", "raf-star-20.jpg": "彭冠英", "raf-star-21.png": "宋亚轩", "raf-star-22.jpg": "敖瑞鹏", "raf-star-23.jpg": "敖瑞鹏", "raf-star-24.jpg": "早安", "raf-star-25.jpg": "李歌洋", "raf-star-26.jpg": "李歌洋", "raf-star-27.jpg": "杨旭文", "raf-star-28.jpg": "毕雯珺", "raf-star-29.jpg": "王栎鑫", "raf-star-30.jpg": "王栎鑫", "raf-star-31.jpg": "王栎鑫", "raf-star-32.jpg": "王栎鑫", "raf-star-33.jpg": "王栎鑫", "raf-star-34.jpg": "胡一天", "raf-star-35.jpg": "胡一天", "raf-star-36.jpg": "胡一天", "raf-star-37.jpg": "谢彬彬", "raf-star-38.jpg": "谢彬彬", "raf-star-39.jpg": "贺峻霖", "raf-star-40.jpg": "赖煜哲", "raf-star-41.jpg": "赖煜哲", "raf-star-42.jpg": "连淮伟", "raf-star-43.jpg": "陆柯燃", "raf-star-44.jpg": "陈楚生", "raf-star-45.jpg": "陈赫", "raf-star-46.jpg": "马嘉祺", "raf-star-47.jpg": "黄子弘凡", "raf-star-48.png": "黄子弘凡"}
+pics[15]=Object.keys(artistNames).sort((a,b)=>artistNames[a].localeCompare(artistNames[b],'zh-CN'))
 function rail(s,i,title,src){
-s.insertAdjacentHTML('beforeend',`<aside id="group${i}"><strong>${title}</strong><div>${src?'<button onclick="show('+src+',-1)">原页 ↗</button>':''}<button aria-label="向左" onclick="slide(${i},-1)">←</button><button aria-label="向右" onclick="slide(${i},1)">→</button></div></aside><div class=rail id=r${i}>${pics[i].map((f,j)=>`<button onclick="show(${i},${j})"><img loading=lazy src="${f}" alt="${title} ${j+1}"><small>${styleCodes[i]?styleLabel(i,j):originalNames[f].slice(4,-4)}</small>　↗${orderInfo(i,j)}</button>`).join('')}</div>`)
+s.insertAdjacentHTML('beforeend',`<aside id="group${i}"><strong>${title}</strong><div>${src?'<button onclick="show('+src+',-1)">原页 ↗</button>':''}<button aria-label="向左" onclick="slide(${i},-1)">←</button><button aria-label="向右" onclick="slide(${i},1)">→</button></div></aside><div class=rail id=r${i}>${pics[i].map((f,j)=>`<button onclick="show(${i},${j})"><img loading=lazy src="${f}" alt="${title} ${i===15?artistNames[f]:''} ${j+1}"><small>${styleCodes[i]?styleLabel(i,j):i===15?artistNames[f]:originalNames[f].slice(4,-4)}</small>　↗${orderInfo(i,j)}</button>`).join('')}</div>`)
 }
 const order=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28,29,30,26,31,32,33,34,35,36,37,38,39,40]
 function album(s,id,title,nums){
@@ -125,7 +128,7 @@ pics[8]=[...pics[9],...pics[8]]
 pics[14]=[...pics[10].slice(19),...pics[11].slice(0,3),...pics[12].slice(0,8),...pics[14]]
 pics[10]=[...pics[10].slice(0,19),...pics[13]]
 pics[11]=[...pics[11].slice(3),...pics[12].slice(8)]
-const raf=[[7,'2024系列大片',7],[8,'造型手册'],[10,'T恤系列'],[14,'卫衣系列'],[11,'夹克外套系列'],[45,'裤装系列'],[15,'艺人穿搭',15]]
+const raf=[[7,'2024系列大片',7],[8,'造型手册'],[10,'T恤系列'],[14,'卫衣系列'],[11,'夹克外套系列'],[45,'裤装系列'],[15,'艺人穿搭']]
 s.insertAdjacentHTML('beforeend','<div class=jump>'+raf.map(([id,name])=>`<a href="#group${id}">${name} ↓</a>`).join('')+'</div>')
 raf.forEach(([id,name,src])=>rail(s,id,name,src))
 s.insertAdjacentHTML('beforeend','<div class=jump><span>原版整页</span>'+[8,9,10,11,12,13,14].map(i=>`<button onclick="show(${i},-1)">${i} ↗</button>`).join('')+'</div>');continue}
@@ -153,7 +156,7 @@ function stopSlide(){
 function show(i,j){
  stopSlide();page=i;pos=j;resetZoom()
  let f=pathFor(i,j);photo.src=f
- label.textContent=(styleCodes[i]?styleLabel(i,j):originalNames[f]||f)+'　'+(j<0?i+' / 40':(j+1)+' / '+pics[i].length)
+ label.textContent=(styleCodes[i]?styleLabel(i,j):i===15&&j>=0?(artistNames[f]||"艺人穿搭"):originalNames[f]||f)+'　'+(j<0?i+' / 40':(j+1)+' / '+pics[i].length)
  if(!box.open)box.showModal()
  leftImg.src=pathFor(...neighbor(-1));rightImg.src=pathFor(...neighbor(1))
 }
