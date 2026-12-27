@@ -67,10 +67,10 @@ section>p{width:100%;margin-block:.85em}article>*,.bio>*{min-width:0}article li,
 #r15 img[src="raf-star-48.png"],#track img[src="raf-star-48.png"]{object-fit:cover;object-position:48% 50%;aspect-ratio:0.9}
 #track img[src="raf-star-48.png"]{width:min(100cqw,90cqh);height:auto;max-height:100cqh;margin-left:max(0px,50cqw - 45cqh);top:50%;translate:0 -50%}
 #p7 .rail:not(#r15) small{font-size:14px;overflow-wrap:anywhere}
-#group46{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
-#group46 div{grid-column:2;grid-row:1/3}
-#group46 small{grid-column:1;font-size:clamp(12px,1.05vw,16px);line-height:1.6;color:#41617b}
-@media(max-width:480px){#group46 div{grid-row:1}#group46 small{grid-column:1/-1}}
+:is(#group46,#group47){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+:is(#group46,#group47) div{grid-column:2;grid-row:1/3}
+:is(#group46,#group47) small{grid-column:1;font-size:clamp(12px,1.05vw,16px);line-height:1.6;color:#41617b}
+@media(max-width:480px){:is(#group46,#group47) div{grid-row:1}:is(#group46,#group47) small{grid-column:1/-1}}
 
 .rail button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 .rail .frame{display:grid;place-items:center;width:100%;aspect-ratio:3/4;margin-bottom:10px;overflow:hidden;grid-template:100% / 100%}
@@ -156,10 +156,15 @@ if(n===2){
 s.insertAdjacentHTML('beforeend','<div class=jump>'+seasons.map(([id,a])=>`<a href="#group${id}">${a} ↓</a>`).join('')+'</div>')
 seasons.forEach(([id,a])=>rail(s,id,a+'　·　'+groups[id].length/2+' 款',id<43?2:3));continue}
 if(n===7){
-const raf=[[7, "2024系列大片", ["未命名拍摄79048", "未命名拍摄79140", "未命名拍摄79176", "未命名拍摄79332", "未命名拍摄79347", "未命名拍摄79436", "未命名拍摄79450", "未命名拍摄79475", "未命名拍摄79519", "未命名拍摄79563", "未命名拍摄79628", "未命名拍摄79679"]], [8, "2024 lookbook", ["未命名拍摄77948", "未命名拍摄77992", "未命名拍摄77996", "未命名拍摄78002", "未命名拍摄78084", "未命名拍摄78093", "未命名拍摄78160", "未命名拍摄78218", "未命名拍摄78238", "未命名拍摄78299", "未命名拍摄78308", "未命名拍摄78362", "未命名拍摄78376", "未命名拍摄78425", "未命名拍摄78435", "未命名拍摄78494 拷贝", "未命名拍摄78494", "未命名拍摄78506", "未命名拍摄78568", "未命名拍摄78573", "未命名拍摄78619", "未命名拍摄78638", "未命名拍摄78693", "未命名拍摄78703", "未命名拍摄78783", "未命名拍摄78792", "未命名拍摄78861", "未命名拍摄78890", "未命名拍摄78946", "未命名拍摄78958", "未命名拍摄79020"]], [10, "2024T恤系列", ["price tag T恤白", "price tag T恤白细节", "price tag T恤黑", "price tag T恤黑细节", "pricetag码T恤白", "pricetag码T恤白细节", "pricetag码T恤黑", "pricetag码T恤黑细节", "pure T恤", "pure T恤细节", "soul T恤白", "soul T恤白细节", "soul T恤黑", "soul T恤黑细节", "小标语T恤白", "小标语T恤白细节", "小标语T恤黑", "小标语T恤黑细节", "水洗黑T恤", "水洗黑T恤细节", "眼睛T恤白", "眼睛T恤白细节", "眼睛T恤黑", "眼睛T恤黑细节", "雾T恤", "雾T恤细节"]], [14, "2024卫衣系列", ["pricetag卫衣白", "pricetag卫衣白细节", "pricetag卫衣黑", "pricetag卫衣黑细节", "soul卫衣白", "soul卫衣白细节", "soul卫衣黑", "soul卫衣黑细节", "水洗黑卫衣", "水洗黑卫衣细节", "眼睛卫衣白", "眼睛卫衣白细节", "眼睛卫衣黑", "眼睛卫衣黑细节", "雾卫衣", "雾卫衣细节"]], [12, "2024毛衣系列", ["龙年毛衣", "龙年毛衣细节", "龙年毛衣细节1"]], [11, "2024夹克外套系列", ["小香风", "小香风细节", "披风夹克", "披风夹克细节", "披风夹克背面", "羽绒服", "羽绒服细节", "行政夹克", "行政夹克背面", "西装", "西装细节"]], [13, "2024套装系列", ["冲锋衣套装", "冲锋衣套装1", "卫衣套装", "卫衣套装细节", "牛仔套装", "牛仔套装1"]], [46, "2023 全品类系列", []], [15, "艺人穿搭", []]]
+const raf=[[7, "2024系列大片", ["未命名拍摄79048", "未命名拍摄79140", "未命名拍摄79176", "未命名拍摄79332", "未命名拍摄79347", "未命名拍摄79436", "未命名拍摄79450", "未命名拍摄79475", "未命名拍摄79519", "未命名拍摄79563", "未命名拍摄79628", "未命名拍摄79679"]], [8, "2024 lookbook", ["未命名拍摄77948", "未命名拍摄77992", "未命名拍摄77996", "未命名拍摄78002", "未命名拍摄78084", "未命名拍摄78093", "未命名拍摄78160", "未命名拍摄78218", "未命名拍摄78238", "未命名拍摄78299", "未命名拍摄78308", "未命名拍摄78362", "未命名拍摄78376", "未命名拍摄78425", "未命名拍摄78435", "未命名拍摄78494 拷贝", "未命名拍摄78494", "未命名拍摄78506", "未命名拍摄78568", "未命名拍摄78573", "未命名拍摄78619", "未命名拍摄78638", "未命名拍摄78693", "未命名拍摄78703", "未命名拍摄78783", "未命名拍摄78792", "未命名拍摄78861", "未命名拍摄78890", "未命名拍摄78946", "未命名拍摄78958", "未命名拍摄79020"]], [10, "2024T恤系列", ["price tag T恤白", "price tag T恤白细节", "price tag T恤黑", "price tag T恤黑细节", "pricetag码T恤白", "pricetag码T恤白细节", "pricetag码T恤黑", "pricetag码T恤黑细节", "pure T恤", "pure T恤细节", "soul T恤白", "soul T恤白细节", "soul T恤黑", "soul T恤黑细节", "小标语T恤白", "小标语T恤白细节", "小标语T恤黑", "小标语T恤黑细节", "水洗黑T恤", "水洗黑T恤细节", "眼睛T恤白", "眼睛T恤白细节", "眼睛T恤黑", "眼睛T恤黑细节", "雾T恤", "雾T恤细节"]], [14, "2024卫衣系列", ["pricetag卫衣白", "pricetag卫衣白细节", "pricetag卫衣黑", "pricetag卫衣黑细节", "soul卫衣白", "soul卫衣白细节", "soul卫衣黑", "soul卫衣黑细节", "水洗黑卫衣", "水洗黑卫衣细节", "眼睛卫衣白", "眼睛卫衣白细节", "眼睛卫衣黑", "眼睛卫衣黑细节", "雾卫衣", "雾卫衣细节"]], [12, "2024毛衣系列", ["龙年毛衣", "龙年毛衣细节", "龙年毛衣细节1"]], [11, "2024夹克外套系列", ["小香风", "小香风细节", "披风夹克", "披风夹克细节", "披风夹克背面", "羽绒服", "羽绒服细节", "行政夹克", "行政夹克背面", "西装", "西装细节"]], [13, "2024套装系列", ["冲锋衣套装", "冲锋衣套装1", "卫衣套装", "卫衣套装细节", "牛仔套装", "牛仔套装1"]], [46, "2023 全品类系列", []], [47, "2022 系列", []], [15, "艺人穿搭", []]]
 pics[46]=Array.from({length:53},(_,j)=>{
  const f='raf23-'+String(j+1).padStart(3,'0')+'.jpg'
  originalNames[f]='img/2023 全品类系列.jpg'
+ return f
+})
+pics[47]=Array.from({length:36},(_,j)=>{
+ const f='raf22-'+String(j+1).padStart(2,'0')+'.jpg'
+ originalNames[f]='img/2022 系列.jpg'
  return f
 })
 let serial=0
@@ -173,6 +178,7 @@ for(const [id,title,notes] of raf){
 }
 s.insertAdjacentHTML('beforeend','<div class=jump>'+raf.map(([id,name])=>`<a href="#group${id}">${name} ↓</a>`).join('')+'</div>')
 raf.forEach(([id,name])=>rail(s,id,name,0))
+s.querySelector('#group47 strong').insertAdjacentHTML('afterend','<small>T恤·卫衣</small>')
 s.querySelector('#group46 strong').insertAdjacentHTML('afterend','<small>T恤·卫衣·外套·裤装·毛衣·套装</small>')
 s.insertAdjacentHTML('beforeend','<div class=jump><span>原版整页</span>'+[7,8,9,10,11,12,13,14].map(i=>`<button onclick="show(${i},-1)">${i} ↗</button>`).join('')+'</div>');continue}
 for(let i=n===31?37:n;i<=({4:6,26:26,31:39,40:40})[n];i++){
@@ -199,7 +205,7 @@ function stopSlide(){
 function show(i,j){
  stopSlide();page=i;pos=j;resetZoom()
  let f=pathFor(i,j);photo.src=f
- label.textContent=(styleCodes[i]?styleLabel(i,j):i===15&&j>=0?(artistNames[f]||"艺人穿搭"):(i===46||f.startsWith('raf24-'))?originalNames[f].slice(4,-4):originalNames[f]||f)+'　'+(j<0?i+' / 40':(j+1)+' / '+pics[i].length)
+ label.textContent=(styleCodes[i]?styleLabel(i,j):i===15&&j>=0?(artistNames[f]||"艺人穿搭"):(i===47||i===46||f.startsWith('raf24-'))?originalNames[f].slice(4,-4):originalNames[f]||f)+'　'+(j<0?i+' / 40':(j+1)+' / '+pics[i].length)
  if(!box.open)box.showModal()
  leftImg.src=pathFor(...neighbor(-1));rightImg.src=pathFor(...neighbor(1))
 }
