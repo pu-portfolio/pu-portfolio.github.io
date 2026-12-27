@@ -139,7 +139,7 @@ pics[8]=[...pics[9],...pics[8]]
 pics[14]=[...pics[10].slice(19),...pics[11].slice(0,3),...pics[12].slice(0,8),...pics[14]]
 pics[10]=[...pics[10].slice(0,19),...pics[13]]
 pics[11]=[...pics[11].slice(3),...pics[12].slice(8)]
-const raf=[[7,'2024系列大片',7],[8,'2024 lookbook'],[10,'T恤系列'],[14,'卫衣系列'],[11,'夹克外套系列'],[45,'裤装系列'],[15,'艺人穿搭']]
+const raf=[[7,'2024系列大片',7],[8,'2024 lookbook'],[10,'2024T恤系列'],[14,'2024卫衣系列'],[11,'2024夹克外套系列'],[45,'2024裤装系列'],[15,'艺人穿搭']]
 s.insertAdjacentHTML('beforeend','<div class=jump>'+raf.map(([id,name])=>`<a href="#group${id}">${name} ↓</a>`).join('')+'</div>')
 raf.forEach(([id,name,src])=>rail(s,id,name,src))
 s.insertAdjacentHTML('beforeend','<div class=jump><span>原版整页</span>'+[8,9,10,11,12,13,14].map(i=>`<button onclick="show(${i},-1)">${i} ↗</button>`).join('')+'</div>');continue}
