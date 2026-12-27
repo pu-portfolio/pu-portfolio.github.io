@@ -79,7 +79,7 @@ const details={
 jobs.innerHTML=cv.map(([n,t,c,r])=>`<article><em>${t}</em><h3>${c}<span>${r}</span></h3><div><ul>${details[n].map(a=>'<li>'+a+'</li>').join('')}</ul><a href="#p${n}">查看作品 ↓</a></div></article>`).join('')
 const groups={41:pics[2].slice(0,18),42:pics[2].slice(18),43:pics[3].slice(4,16),44:pics[3].slice(0,4),45:[...pics[11].splice(9,7),...pics[12].splice(8,2),pics[12].pop(),...pics[9].splice(9,1)]}
 Object.assign(pics,groups)
-const seasons=['26秋冬','26秋冬补单','27春夏','26春夏补单']
+const seasons=[[43,'27春夏'],[42,'26秋冬补单'],[41,'26秋冬'],[44,'26春夏补单']]
 const styleCodes={41:'093 099 106 107 063 061 065 066 067'.split(' '),42:'095 098 092 027'.split(' '),43:'033 031 029 039 037 030'.split(' '),44:['011','100']}
 const orders={"100": ["HKNBD5F100A/A0F", "染色阔腿九分裤", 5000], "011": ["HKNAD5F011A/11L", "四面弹长裤 · 成衣染米白", 10000], "093": ["HKNAD6F093A/93L", "四面弹牛仔长裤 · 白色染米色", 20000], "099": ["HKNAD6F099A/99L", "四面弹牛仔长裤 · 黑色石磨", 20000], "106": ["HKNAD6F106A/A6L", "商务版长裤 · 抓剪毛牛仔", 30000], "107": ["HKNAD4F107A/A7L", "冬季保暖款 · 牛仔复合绒", 50000], "095": ["HKNAD6F095A95L", "舒适直筒长裤", 10000], "092": ["HKNAD6F092A92L", "舒适直筒长裤", 20000], "098": ["HKNAD6F098A98L", "舒适直筒长裤", 20000], "061": ["HKNBD6F061A/61F", "时尚九分 · 大牛直筒裤", 30000], "063": ["HKNBD6F063A/63F", "时尚九分 · 阔版直筒裤", 40000], "065": ["HKNBD6F065A/65F", "时尚九分 · 阔版大牛扎花直筒裤", 40000], "067": ["HKNBD6F067A/67F", "时尚牛仔裤 · 九分锥形裤", 20000], "066": ["HKNBD6F066A/66F", "时尚牛仔裤 · 弯刀裤", 20000], "027": ["HKNBD6F027A27F", "九分裤", 10000], "031": ["HKNAD5H031A31L", "蓝色四面弹长裤", 20000], "033": ["HKNAD5H033A33L", "白色四面弹长裤 · 莱赛尔吊牌", 30000], "029": ["HKNAD5H029A29L", "天丝羊毛长裤 · 羊毛织标 / 莱赛尔吊牌", 30000], "030": ["HKNBD5H030A30F", "九分裤 · 国内单", 30000], "037": ["HKNBD5H037A37F", "九分裤 · 3/4 松紧腰", 20000], "039": ["HKNBD5H039A39F", "九分裤 · 蓝绿色弯刀版型", 10000]}
 function orderInfo(i,j){
@@ -107,8 +107,8 @@ if(n===16){rail(s,16,titles[14],16);album(s,17,'概念研究与造型实验',[17
 if(n===27){s.insertAdjacentHTML('beforeend','<div class=jump><a href="#p26">24K Golden ↓</a><a href="#p31">设计研究 ↓</a><a href="#p40">昆曲舞台服装 ↓</a></div>');album(s,27,'KUMY',[27,28,29,30]);continue}
 if(n===31){album(s,31,'Cultures · 2020',[31,32,33]);album(s,34,'Hiphop 1920s',[34,35,36])}
 if(n===2){
-s.insertAdjacentHTML('beforeend','<div class=jump>'+seasons.map((a,k)=>`<a href="#group${41+k}">${a} ↓</a>`).join('')+'</div>')
-seasons.forEach((a,k)=>rail(s,41+k,a+'　·　'+groups[41+k].length/2+' 款',k<2?2:3));continue}
+s.insertAdjacentHTML('beforeend','<div class=jump>'+seasons.map(([id,a])=>`<a href="#group${id}">${a} ↓</a>`).join('')+'</div>')
+seasons.forEach(([id,a])=>rail(s,id,a+'　·　'+groups[id].length/2+' 款',id<43?2:3));continue}
 if(n===7)s.insertAdjacentHTML('beforeend','<div class=jump><a href="#group45">裤装 ↓</a><a href="#group9">夹克 ↓</a><a href="#group12">针织系列 ↓</a></div>')
 for(let i=n===31?37:n;i<=({4:6,7:15,26:26,31:39,40:40})[n];i++){
 if(i===9)rail(s,45,'裤装 · 短裤、长裤与工艺细节',0)
