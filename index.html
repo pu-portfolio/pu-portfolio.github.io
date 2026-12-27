@@ -159,8 +159,8 @@ s.insertAdjacentHTML('beforeend',`<aside id="group${i}"><strong>${title}</strong
 }
 const order=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28,29,30,26,31,32,33,34,35,36,37,38,39,40]
 function album(s,id,title,nums){
-let tabs=nums.map((i,k)=>`<button class="${k?'':'active'}" onclick="turn(${id},0,${k})">${i}　${titles[i-2].replace('KUMY · ','').replace('Cultures · ','')}</button>`).join('')
-s.insertAdjacentHTML('beforeend',`<aside class="albumtitle" id="group${id}"><strong>${title}</strong><div><span id="count${id}">1 / ${nums.length}</span> <button aria-label="前一页" onclick="turn(${id},-1)">←</button><button aria-label="后一页" onclick="turn(${id},1)">→</button></div></aside><div class="album" id="book${id}">${nums.map(i=>`<button class=sheet onclick="show(${i},-1)"><img src="boards-${i}.jpg" loading=lazy alt="${i} ${titles[i-2]} 整页放大"></button>`).join('')}</div><div class=pages id="tabs${id}">${tabs}</div>`)
+let tabs=nums.map((i,k)=>`<button class="${k?'':'active'}" onclick="turn(${id},0,${k})">${titles[i-2].replace('KUMY · ','').replace('Cultures · ','')}</button>`).join('')
+s.insertAdjacentHTML('beforeend',`<aside class="albumtitle" id="group${id}"><strong>${title}</strong><div><span id="count${id}">1 / ${nums.length}</span> <button aria-label="前一页" onclick="turn(${id},-1)">←</button><button aria-label="后一页" onclick="turn(${id},1)">→</button></div></aside><div class="album" id="book${id}">${nums.map(i=>`<button class=sheet onclick="show(${i},-1)"><img src="boards-${i}.jpg" loading=lazy alt="${titles[i-2]} 整页放大"></button>`).join('')}</div><div class=pages id="tabs${id}">${tabs}</div>`)
 let el=document.getElementById('book'+id)
 el.onscroll=()=>{let k=Math.round(el.scrollLeft/el.clientWidth);document.getElementById('count'+id).textContent=(k+1)+' / '+nums.length;Array.from(el.nextElementSibling.children).forEach((b,j)=>b.classList.toggle('active',j===k))}
 }
@@ -212,7 +212,7 @@ s.querySelector('#group46 strong').insertAdjacentHTML('afterend','<small>T恤·�
 s.insertAdjacentHTML('beforeend','<div class=jump><span>原版整页</span>'+[7,8,9,10,11,12,13,14].map(i=>`<button onclick="show(${i},-1)">${i} ↗</button>`).join('')+'</div>');continue}
 for(let i=n===31?37:n;i<=({4:6,26:26,31:39,40:40})[n];i++){
 if(i<17)rail(s,i,titles[i-2],i)
-else s.insertAdjacentHTML('beforeend',`<aside><strong>${i}　${titles[i-2]}</strong><button onclick="show(${i},-1)">整页放大 ↗</button></aside><button class=sheet onclick="show(${i},-1)"><img loading=lazy src="boards-${i}.jpg" alt="${titles[i-2]} 原版整页"></button>`)
+else s.insertAdjacentHTML('beforeend',`<aside><strong>${titles[i-2]}</strong><button onclick="show(${i},-1)">整页放大 ↗</button></aside><button class=sheet onclick="show(${i},-1)"><img loading=lazy src="boards-${i}.jpg" alt="${titles[i-2]} 原版整页"></button>`)
 }}
 function slide(i,d){let el=document.getElementById('r'+i);el.scrollBy({left:d*(el.firstChild.getBoundingClientRect().width+14),behavior:'smooth'})}
 let page,pos,z,drag=null,anim=null,wheelAt=0
@@ -237,7 +237,7 @@ function stopSlide(){
 function show(i,j){
  stopSlide();page=i;pos=j;resetZoom()
  let f=pathFor(i,j);photo.src=f
- label.textContent=i>=4&&i<=6?titles[i-2]:(styleCodes[i]?styleLabel(i,j):i===15&&j>=0?(artistNames[f]||"艺人穿搭"):(i===47||i===46||f.startsWith('raf24-'))?originalNames[f].slice(4,-4):originalNames[f]||f)+'　'+(j<0?i+' / 40':(j+1)+' / '+pics[i].length)
+ label.textContent=(i>=4&&i<=6)||(i>=17&&i<=40&&j<0)?titles[i-2]:(styleCodes[i]?styleLabel(i,j):i===15&&j>=0?(artistNames[f]||"艺人穿搭"):(i===47||i===46||f.startsWith('raf24-'))?originalNames[f].slice(4,-4):originalNames[f]||f)+'　'+(j<0?i+' / 40':(j+1)+' / '+pics[i].length)
  if(!box.open)box.showModal()
  leftImg.src=pathFor(...neighbor(-1));rightImg.src=pathFor(...neighbor(1))
 }
