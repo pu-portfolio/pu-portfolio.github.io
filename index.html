@@ -119,7 +119,7 @@ dialog .bar button{padding:9px 5px;font-size:clamp(14px,4vw,16px)}
 
 #p2 .rail{--fh:clamp(250px,26vw,460px)}
 #p2 .rail button{width:calc(var(--fw) * var(--fh))}
-#p2 .rail .frame{height:var(--fh);position:relative;aspect-ratio:auto}
+#p2 .rail .frame{overflow:clip;height:var(--fh);position:relative;aspect-ratio:auto}
 #p2 .rail .frame img{position:absolute;top:var(--start);left:0;width:100%;height:var(--imgH);max-height:none;object-fit:cover;object-position:center;clip-path:none}
 @media(max-width:720px){#p2 .rail{--fh:94vw}}
 </style>
