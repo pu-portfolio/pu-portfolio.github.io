@@ -42,7 +42,7 @@ dialog small{color:#eee}dialog button:hover{color:var(--bright)}a:focus-visible,
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:721px) and (max-width:950px){nav{column-gap:clamp(16px,2.5vw,24px)}.covercontact{column-gap:26px}}
 @media(min-width:951px){.covercontact{column-gap:32px}}
-header img,dialog img[src="boards-1.jpg"]{filter:url(#honey)}
+dialog img[src="boards-1.jpg"]{filter:url(#honey)}
 .brand .mark{display:block;position:relative;overflow:hidden;width:36px;height:40px;background:transparent}
 .mark img{position:absolute;width:452%;max-width:none;left:-184%;top:-104%;filter:url(#signature)}
 .chapter i{color:#173654;background:linear-gradient(transparent 48%,#ffcf60 48%,#ffcf60 94%,transparent 94%);padding-right:.12em}
@@ -87,9 +87,11 @@ section>p{width:100%;margin-block:.85em}article>*,.bio>*{min-width:0}article li,
 .sectionLinks a{white-space:nowrap}
 section,aside{scroll-margin-top:calc(var(--nav-height,130px) + 12px)}
 @media(max-width:720px){#p4 .rail button{width:84vw}.sectionLinks{gap:6px 16px}.sectionLinks a{font-size:13px}}
+header button img:first-child{height:auto;aspect-ratio:auto;object-position:50% 29%;filter:none}
+@media(min-width:721px){header button img:first-child{height:clamp(56vw,82svh,83vw);object-fit:cover}}
 </style>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="signature" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1 0 0 0 0 .81 0 0 0 0 .38 -1.25 0 0 0 1.15"/></filter><filter id="honey" color-interpolation-filters="sRGB"><feColorMatrix values="1.28 -.28 0 0 0  .86 .14 0 0 0  .14 -.14 1 0 0  0 0 0 1 0"/></filter></defs></svg><nav><b><a class=brand href="#" aria-label="濮家捷 首页"><span class=mark><img src="signature.jpg" alt=""></span><span>PU JIAJIE</span>濮家捷</a></b><a href="#cv">个人简历</a><a href="#p2">牛仔裤</a><a href="#p4">企划趋势</a><a href="#p7">品牌成衣</a><a href="#p27">印花项目</a><a href="#p31">设计研究</a><span class="contact"><a href="tel:+8618962526841">手机 / 电话　189 6252 6841</a><a href="mailto:superpusupu@gmail.com">superpusupu@gmail.com</a></span></nav>
-<header><button onclick="show(1,-1)"><img src="boards-1.jpg" alt="濮家捷 · 服装设计作品集原版封面"></button></header><div class="contact covercontact"><strong>MENSWEAR　/　DENIM</strong></div>
+<header><button onclick="show(1,-1)"><img src="cover-79772.webp" fetchpriority="high" alt="濮家捷 · 服装设计作品集封面"></button></header><div class="contact covercontact"><strong>MENSWEAR　/　DENIM</strong></div>
 <section id=cv><div class=chapter>01　个人简历　/　PROFILE</div><h2>濮家捷 · 服装设计师</h2><h3>个人综合评价</h3>
 <p>专注于男装与牛仔产品开发，目前担任江阴市汇利纺织有限公司牛仔主设计，负责海澜之家 2026 春夏至 2027 秋冬连续四季的牛仔裤系列。<strong>2026 春夏、秋冬两季合计动销率达 70%。</strong></p>
 <p>本科就读于苏州大学服装设计与工程专业，后在意大利柏丽慕达时装学院取得时装设计硕士学位。曾任高端男装设计师兼买手、潮流品牌设计总监，负责系列企划与成衣开发。担任 POP 趋势特品主设计期间，为品牌客户研究牛仔、皮革与皮草趋势，编写趋势手册并主讲行业讲座。</p>
@@ -97,7 +99,7 @@ section,aside{scroll-margin-top:calc(var(--nav-height,130px) + 12px)}
 <div class=bio><div><h3>教育背景</h3><p>2019.09 – 2020.10　柏丽慕达时装学院<br>时装设计 · 硕士 / 意大利</p><p>2015.09 – 2019.06　苏州大学<br>服装设计与工程 · 本科</p>
 <h3>项目与奖项</h3><p>2021　《这！就是街舞 4》图案与服装设计，T 恤入选队服<br>2018　苏州市政府中秋晚会昆曲服装设计<br>2017　“八闽杯”海峡两岸大学生设计工作坊三等奖</p></div>
 <div><h3>绘画与设计工具</h3><p>手绘与时装插画，曾任乐驯联盟手绘插画教师</p><p>精通　Photoshop、Illustrator、Fuse<br>熟练　InDesign、Dimension、CLO 3D</p><h3>工作语言</h3><p>中文（母语） · 英语（熟练） · 意大利语（初级）</p></div></div></section>
-<div id=works></div><footer><strong>© PU JIAJIE</strong> <button onclick="show(1,-1)">原版封面 ↗</button><a href="#">回到顶部 ↑</a></footer>
+<div id=works></div><footer><strong>© PU JIAJIE</strong> <button onclick="show(48,0)">原版封面 ↗</button><a href="#">回到顶部 ↑</a></footer>
 <dialog id=box><div class=bar><small id=label></small><button onclick="box.close()">关闭 ✕</button></div><main id=view><div id=track><img aria-hidden=true draggable=false><img id=photo draggable=false><img aria-hidden=true draggable=false></div></main><div class=bar><button onclick="move(-1)">← 上一张</button><button id=zoom onclick="scaleUp()">放大 ＋</button><button onclick="move(1)">下一张 →</button></div></dialog>
 <script src=data.js></script><script>
 const cv=[
@@ -193,7 +195,10 @@ function neighbor(d){
  let n=pics[page].length
  return [page,(pos+d+n)%n]
 }
-function pathFor(i,j){return j<0?'boards-'+i+'.jpg':pics[i][j]}
+pics[48]=['boards-1.jpg']
+originalNames['cover-79772.webp']='濮家捷 · 服装设计作品集'
+originalNames['boards-1.jpg']='原版封面'
+function pathFor(i,j){return i===1&&j<0?'cover-79772.webp':j<0?'boards-'+i+'.jpg':pics[i][j]}
 function resetZoom(){
  z=1;zoom.textContent='放大 ＋';view.classList.remove('magnified')
  track.style.width=track.style.height='100%';view.scrollTo(0,0)
