@@ -120,7 +120,7 @@ dialog .bar button{padding:9px 5px;font-size:clamp(14px,4vw,16px)}
 #p2 .rail{--fh:clamp(250px,26vw,460px)}
 #p2 .rail button{width:calc(var(--fw) * var(--fh))}
 #p2 .rail .frame{height:var(--fh);position:relative;aspect-ratio:auto}
-#p2 .rail .frame img{position:absolute;top:50%;left:0;width:100%;height:auto;max-height:none;transform:translateY(calc(-1 * var(--mid)))}
+#p2 .rail .frame img{position:absolute;top:var(--start);left:0;width:100%;height:var(--imgH);max-height:none;object-fit:cover;object-position:center;clip-path:none}
 @media(max-width:720px){#p2 .rail{--fh:94vw}}
 </style>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="signature" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1 0 0 0 0 .81 0 0 0 0 .38 -1.25 0 0 0 1.15"/></filter><filter id="honey" color-interpolation-filters="sRGB"><feColorMatrix values="1.28 -.28 0 0 0  .86 .14 0 0 0  .14 -.14 1 0 0  0 0 0 1 0"/></filter></defs></svg><nav><b><a class=brand href="#" aria-label="濮家捷 首页"><span class=mark><img src="signature.jpg" alt=""></span><span>PU JIAJIE</span>濮家捷</a></b><a href="#cv">个人简历</a><a href="#p2">牛仔裤</a><a href="#p4">企划趋势</a><a href="#p7">品牌成衣</a><a href="#p27">印花项目</a><a href="#p31">设计研究</a><span class="contact"><a href="tel:+8618962526841">手机 / 电话　189 6252 6841</a><a href="mailto:superpusupu@gmail.com">superpusupu@gmail.com</a></span></nav>
@@ -159,19 +159,23 @@ return `<span class="order"><span>${desc}</span><span class="sku">${code}</span>
 }
 const fits={
 155:[8,90],156:[10,92],167:[5,97],174:[4,97],175:[12,93],176:[6,94],177:[10,95],178:[7,96],179:[2,99],180:[2,99],
-157:[4,97],158:[3,97],159:[11,95],160:[3,99],161:[6,93],162:[6,96],163:[2,98],164:[3,98],
+157:[4,97],158:[3,97],159:[11,95],160:[3,99],161:[7,93],162:[6,96],163:[2,98],164:[3,98],
 165:[9,94],166:[11,92],168:[7,91],169:[4,89],170:[10,89],171:[5,87],172:[2,92],173:[1,91],
-181:[11,97],182:[4,98],192:[13,91],193:[13,94],195:[8,92],196:[13,98],197:[11,85],198:[11,94],
-199:[6,96],183:[6,96],185:[8,80],186:[11,88],187:[5,89],188:[10,94],189:[11,94],190:[8,95]}
+181:[11,97],182:[4,98],192:[13,91],193:[13,94],195:[7,92],196:[13,98],197:[11,85],198:[11,94],
+199:[6,96],183:[6,96],185:[8.4,79.2],186:[11.2,88.4],187:[5,89],188:[10,94],189:[11.6,93.6],190:[8,95]}
 const patched=new Set([168,169,170,171,172,173,183,185,186,187,188,196,197,199])
 for(const list of Object.values(groups))list.forEach((f,j)=>{
  if(patched.has(+f.slice(4,-4)))list[j]=f.replace('img-','fit-')
 })
 function framing(f,i){
  if(!styleCodes[i])return ''
- const n=+f.slice(4,-4),[a,b]=fits[n],h=90/(b-a)
- const ratio=({167:.687,174:.691,176:.731,178:.769,179:.775,180:.769,157:.73,158:.651,160:.731,163:.701,164:.704,182:.711,185:.742,186:.741,189:.741,190:.758})[n]||.75
- return 'style="--fw:'+ (ratio*h).toFixed(4)+';--mid:'+((a+b)/2)+'%"'
+ const n=+f.slice(4,-4),[a,b]=fits[n]
+ const ratio=({155:.745,167:.687,174:.691,175:.745,176:.731,177:.745,178:.769,179:.775,180:.769,157:.730,158:.651,160:.731,163:.701,164:.704,168:.758,170:.758,172:.758,182:.711,185:.742,186:.743,187:.751,189:.741,190:.758})[n]||.75
+ const top=.25,bottom=n===189?1.4:[155,167,175,177].includes(n)?1:.28
+ const cropH=Math.min(100-top-bottom,(b-a)*100/(i===41?93:90))
+ const start=Math.max(top,Math.min((a+b-cropH)/2,100-bottom-cropH))
+ const width=ratio*100/cropH*(n===160?.986:.994)
+ return 'style="--fw:'+width.toFixed(5)+';--imgH:'+(10000/cropH).toFixed(4)+'%;--start:'+(-100*start/cropH).toFixed(4)+'%"'
 }
 function styleLabel(i,j){return '款号 '+styleCodes[i][Math.floor(j/2)]+' · '+(j%2?'背面':'正面')}
 const artistNames={"raf-star-01.png": "于文文", "raf-star-02.jpg": "于文文", "raf-star-03.jpg": "于文文", "raf-star-04.jpg": "付辛博", "raf-star-05.jpg": "何与", "raf-star-06.jpg": "何与", "raf-star-07.jpg": "何与", "raf-star-08.jpg": "何与", "raf-star-09.jpg": "侯明昊", "raf-star-10.jpg": "刘也", "raf-star-11.jpg": "刘也", "raf-star-12.jpg": "刘学义", "raf-star-13.jpg": "刘炫廷", "raf-star-14.jpg": "刘耀文", "raf-star-15.png": "刘耀文", "raf-star-16.jpg": "唐九洲", "raf-star-17.jpg": "宋亚轩", "raf-star-18.jpg": "张胜希", "raf-star-19.jpg": "张远", "raf-star-20.jpg": "彭冠英", "raf-star-21.png": "宋亚轩", "raf-star-22.jpg": "敖瑞鹏", "raf-star-23.jpg": "敖瑞鹏", "raf-star-24.jpg": "早安", "raf-star-25.jpg": "李歌洋", "raf-star-26.jpg": "李歌洋", "raf-star-27.jpg": "杨旭文", "raf-star-28.jpg": "毕雯珺", "raf-star-29.jpg": "王栎鑫", "raf-star-30.jpg": "王栎鑫", "raf-star-31.jpg": "王栎鑫", "raf-star-32.jpg": "王栎鑫", "raf-star-33.jpg": "王栎鑫", "raf-star-34.jpg": "胡一天", "raf-star-35.jpg": "胡一天", "raf-star-36.jpg": "胡一天", "raf-star-37.jpg": "谢彬彬", "raf-star-38.jpg": "谢彬彬", "raf-star-39.jpg": "贺峻霖", "raf-star-40.jpg": "赖煜哲", "raf-star-41.jpg": "赖煜哲", "raf-star-42.jpg": "连淮伟", "raf-star-43.jpg": "陆柯燃", "raf-star-44.jpg": "陈楚生", "raf-star-45.jpg": "陈赫", "raf-star-46.jpg": "马嘉祺", "raf-star-47.jpg": "黄子弘凡", "raf-star-48.png": "黄子弘凡"}
