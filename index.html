@@ -67,10 +67,10 @@ section>p{width:100%;margin-block:.85em}article>*,.bio>*{min-width:0}article li,
 #r15 img[src="raf-star-48.png"],#track img[src="raf-star-48.png"]{object-fit:cover;object-position:48% 50%;aspect-ratio:0.9}
 #track img[src="raf-star-48.png"]{width:min(100cqw,90cqh);height:auto;max-height:100cqh;margin-left:max(0px,50cqw - 45cqh);top:50%;translate:0 -50%}
 #p7 .rail:not(#r15) small{font-size:14px;overflow-wrap:anywhere}
-:is(#group41,#group44,#group46,#group47){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
-:is(#group41,#group44,#group46,#group47) div{grid-column:2;grid-row:1/3}
-:is(#group41,#group44,#group46,#group47) small{grid-column:1;font-size:clamp(12px,1.05vw,16px);line-height:1.6;color:#41617b}
-@media(max-width:480px){:is(#group41,#group44,#group46,#group47) div{grid-row:1}:is(#group41,#group44,#group46,#group47) small{grid-column:1/-1}}
+:is(#group41,#group42,#group44,#group46,#group47){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+:is(#group41,#group42,#group44,#group46,#group47) div{grid-column:2;grid-row:1/3}
+:is(#group41,#group42,#group44,#group46,#group47) small{grid-column:1;font-size:clamp(12px,1.05vw,16px);line-height:1.6;color:#41617b}
+@media(max-width:480px){:is(#group41,#group42,#group44,#group46,#group47) div{grid-row:1}:is(#group41,#group42,#group44,#group46,#group47) small{grid-column:1/-1}}
 
 .rail button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 .rail .frame{display:grid;place-items:center;width:100%;aspect-ratio:3/4;margin-bottom:10px;overflow:hidden;grid-template:100% / 100%}
@@ -122,7 +122,7 @@ dialog .bar button{padding:9px 5px;font-size:clamp(14px,4vw,16px)}
 #p2 .rail .frame{overflow:clip;height:var(--fh);position:relative;aspect-ratio:auto}
 #p2 .rail .frame img{position:absolute;top:var(--start);left:0;width:100%;height:var(--imgH);max-height:none;object-fit:cover;object-position:center;clip-path:none}
 @media(max-width:720px){#p2 .rail{--fh:94vw}}
-:is(#group41,#group44) small{font-size:clamp(14px,1.2vw,18px);color:#173654}:is(#group41,#group44) small b{background:linear-gradient(transparent 65%,#ffcf60 65%)}
+:is(#group41,#group42,#group44) small{font-size:clamp(14px,1.2vw,18px);color:#173654}:is(#group41,#group42,#group44) small b{background:linear-gradient(transparent 65%,#ffcf60 65%)}
 </style>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="signature" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1 0 0 0 0 .81 0 0 0 0 .38 -1.25 0 0 0 1.15"/></filter><filter id="honey" color-interpolation-filters="sRGB"><feColorMatrix values="1.28 -.28 0 0 0  .86 .14 0 0 0  .14 -.14 1 0 0  0 0 0 1 0"/></filter></defs></svg><nav><b><a class=brand href="#" aria-label="濮家捷 首页"><span class=mark><img src="signature.jpg" alt=""></span><span>PU JIAJIE</span>濮家捷</a></b><a href="#cv">个人简历</a><a href="#p2">牛仔裤</a><a href="#p4">企划趋势</a><a href="#p7">品牌成衣</a><a href="#p27">印花项目</a><a href="#p31">设计研究</a><span class="contact"><a href="tel:+8618962526841">手机 / 电话　189 6252 6841</a><a href="mailto:superpusupu@gmail.com">superpusupu@gmail.com</a></span></nav>
 <header><button onclick="show(1,-1)"><img src="cover-79772.webp" fetchpriority="high" alt="濮家捷 · 服装设计作品集封面"><span class="cover-type">PORTFOLIO</span><span class="cover-type cover-name">PU JIAJIE</span></button></header><div class="contact covercontact"><strong>MENSWEAR　/　DENIM</strong></div>
@@ -211,6 +211,7 @@ if(n===31){album(s,31,'Cultures · 2020',[31,32,33]);album(s,34,'Hiphop 1920s',[
 if(n===2){
 s.insertAdjacentHTML('beforeend','<div class=jump>'+seasons.map(([id,a])=>`<a href="#group${id}">${a} ↓</a>`).join('')+'</div>')
 seasons.forEach(([id,a])=>rail(s,id,a+'　·　'+groups[id].length/2+' 款',id<43?2:3));
+s.querySelector('#group42 strong').insertAdjacentHTML('afterend','<small>动销率 <b>35%</b>，供应商排名<b>第三</b></small>')
 s.querySelector('#group41 strong').insertAdjacentHTML('afterend','<small>长裤动销率 <b>55%</b>，供应商排名<b>第一</b><br>时尚款动销率 <b>30%</b>，供应商排名<b>第三</b></small>')
 s.querySelector('#group44 strong').insertAdjacentHTML('afterend','<small>供应商动销率 <b>45%</b>，排名<b>第一</b></small>');continue}
 if(n===7){
