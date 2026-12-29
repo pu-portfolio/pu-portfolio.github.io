@@ -123,6 +123,7 @@ dialog .bar button{padding:9px 5px;font-size:clamp(14px,4vw,16px)}
 #p2 .rail .frame img{position:absolute;top:var(--start);left:0;width:100%;height:var(--imgH);max-height:none;object-fit:cover;object-position:center;clip-path:none}
 @media(max-width:720px){#p2 .rail{--fh:94vw}}
 :is(#group41,#group42,#group44) small{font-size:clamp(14px,1.2vw,18px);color:#173654}:is(#group41,#group42,#group44) small b{background:linear-gradient(transparent 65%,#ffcf60 65%)}
+#statsChoice:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94vw,760px);box-sizing:border-box;padding:14px 18px;background:#173654;color:white;z-index:1000;font:13px/1.6 sans-serif;box-shadow:0 3px 18px #0003}#statsChoice span{flex:1 1 300px}#statsChoice div{display:flex;gap:8px;margin-left:auto}#statsChoice a{color:#ffcf60}#statsChoice button{background:#ffcf60;color:#173654;padding:9px 18px}
 </style>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="signature" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1 0 0 0 0 .81 0 0 0 0 .38 -1.25 0 0 0 1.15"/></filter><filter id="honey" color-interpolation-filters="sRGB"><feColorMatrix values="1.28 -.28 0 0 0  .86 .14 0 0 0  .14 -.14 1 0 0  0 0 0 1 0"/></filter></defs></svg><nav><b><a class=brand href="#" aria-label="濮家捷 首页"><span class=mark><img src="signature.jpg" alt=""></span><span>PU JIAJIE</span>濮家捷</a></b><a href="#cv">个人简历</a><a href="#p2">牛仔裤</a><a href="#p4">企划趋势</a><a href="#p7">品牌成衣</a><a href="#p27">印花项目</a><a href="#p31">设计研究</a><span class="contact"><a href="tel:+8618962526841">手机 / 电话　189 6252 6841</a><a href="mailto:superpusupu@gmail.com">superpusupu@gmail.com</a></span></nav>
 <header><button onclick="show(1,-1)"><img src="cover-79772.webp" fetchpriority="high" alt="濮家捷 · 服装设计作品集封面"><span class="cover-type">PORTFOLIO</span><span class="cover-type cover-name">PU JIAJIE</span></button></header><div class="contact covercontact"><strong>MENSWEAR　/　DENIM</strong></div>
@@ -275,6 +276,7 @@ function stopSlide(){
 function show(i,j){
  stopSlide();page=i;pos=j;resetZoom()
  let f=pathFor(i,j);photo.src=f
+ document.dispatchEvent(new CustomEvent('portfolio-image',{detail:{action:box.open?'image_view':'image_open',item:pathFor(i,j),group:'group'+i}}))
  label.textContent=(i>=4&&i<=6)||(i>=17&&i<=40&&j<0)?titles[i-2]:(styleCodes[i]?styleLabel(i,j):i===15&&j>=0?(artistNames[f]||"艺人穿搭"):(i===47||i===46||f.startsWith('raf24-'))?originalNames[f].slice(4,-4):originalNames[f]||f)+'　'+(j<0?i+' / 40':(j+1)+' / '+pics[i].length)
  if(!box.open)box.showModal()
  leftImg.src=pathFor(...neighbor(-1));rightImg.src=pathFor(...neighbor(1))
@@ -294,6 +296,7 @@ function move(d,from=0){
 function scaleUp(){
  if(anim)return
  if(z===3)return resetZoom()
+ document.dispatchEvent(new CustomEvent('portfolio-image',{detail:{action:'image_zoom',item:pathFor(page,pos),group:'group'+page}}))
  z++;view.classList.add('magnified');track.style.width=track.style.height=z*100+'%'
  zoom.textContent=z===2?'再放大 ＋':'还原 －'
  view.scrollTo(view.clientWidth*(z-1)/2,view.clientHeight*(z-1)/2)
@@ -340,4 +343,71 @@ const menu=[...document.querySelectorAll('nav>a')]
 function locate(){let current=menu.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=document.querySelector('nav').offsetHeight+55).pop()
 menu.forEach(a=>{a.classList.toggle('current',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 addEventListener('scroll',locate,{passive:true});addEventListener('resize',locate);locate()
+;
+(()=>{
+ const id='G-DJQSJXWNVX',key='pu-analytics-v1'
+ if(location.hostname!=='pu-portfolio.github.io'||!/^G-[A-Z0-9]+$/.test(id))return
+ const banner=document.createElement('div')
+ banner.id='statsChoice'
+ banner.setAttribute('role','region')
+ banner.setAttribute('aria-label','访问统计设置')
+ banner.innerHTML='<span>允许 Google Analytics 使用 Cookie 统计访问来源、设备、作品浏览与联系按钮点击吗？可在页尾更改选择。<a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noreferrer">隐私说明</a></span><div><button>拒绝</button><button>允许</button></div>'
+ document.body.append(banner)
+ const settings=document.createElement('button')
+ settings.textContent='统计设置'
+ document.querySelector('footer').append(settings)
+ settings.onclick=()=>{banner.hidden=false;banner.querySelector('button').focus()}
+ let active=false,started=false,choice=''
+ try{choice=localStorage.getItem(key)}catch{}
+ function tag(){window.dataLayer.push(arguments)}
+ function track(name,props={}){if(active)tag('event',name,props)}
+ function start(){
+  active=true
+  if(started)return
+  started=true
+  const code=new URLSearchParams(location.search).get('ref')
+  const campaign=/^[A-Za-z]{1,3}[0-9]{0,4}$/.test(code||'')?{campaign_source:'portfolio',campaign_medium:'application',campaign_name:code}:{}
+  window.dataLayer=window.dataLayer||[]
+  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+  tag('js',new Date())
+  tag('config',id,{...campaign,page_location:location.origin+'/',page_referrer:document.referrer?new URL(document.referrer).origin:'',allow_google_signals:false,allow_ad_personalization_signals:false})
+  const script=document.createElement('script')
+  script.async=true;script.referrerPolicy='origin';script.src='https://www.googletagmanager.com/gtag/js?id='+id
+  document.head.append(script)
+  const names={cv:'resume',p2:'huili',p4:'pop',p7:'raf',p16:'andrew',p27:'kumy',p26:'tour',p31:'research',p40:'stage'}
+  const seen=new Set()
+  let timer
+  function observe(){
+   clearTimeout(timer)
+   if(document.hidden||document.querySelector('dialog[open]'))return
+   const section=[...document.querySelectorAll('section')].find(e=>{let r=e.getBoundingClientRect();return r.top<=innerHeight*.55&&r.bottom>innerHeight*.55})
+   if(!section||seen.has(section.id)||!names[section.id])return
+   timer=setTimeout(()=>{if(!document.hidden&&!document.querySelector('dialog[open]')){seen.add(section.id);track('view_'+names[section.id])}},1200)
+  }
+  for(const ev of ['scroll','resize','visibilitychange','close'])addEventListener(ev,observe,{passive:true,capture:true})
+  observe()
+  document.addEventListener('click',e=>{
+   const link=e.target.closest('a')
+   if(link&&['mailto:','tel:'].includes(link.protocol))track(link.protocol==='tel:'?'contact_phone':'contact_email')
+  },true)
+  document.addEventListener('portfolio-image',e=>track(e.detail.action,{page_title:e.detail.item,item_id:e.detail.item,collection:e.detail.group}))
+ }
+ function choose(value){
+  banner.hidden=true
+  try{localStorage.setItem(key,value)}catch{}
+  if(value==='yes')start()
+  else if(active){
+   active=false;window['ga-disable-'+id]=true
+   tag('consent','update',{analytics_storage:'denied'})
+   for(const pair of document.cookie.split(';')){
+    const k=pair.trim().split('=')[0]
+    if(/^_ga($|_)/.test(k))for(const d of ['', '; Domain='+location.hostname])document.cookie=k+'=; Max-Age=0; Path=/'+d
+   }
+   location.reload()
+  }
+ }
+ banner.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(i?'yes':'no'))
+ banner.hidden=['yes','no'].includes(choice)
+ if(choice==='yes')start()
+})()
 </script></html>
