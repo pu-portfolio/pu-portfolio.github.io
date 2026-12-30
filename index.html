@@ -118,9 +118,9 @@ dialog .bar button{padding:9px 5px;font-size:clamp(14px,4vw,16px)}
 }
 
 #p2 .rail{--fh:clamp(250px,26vw,460px)}
-#p2 .rail button{width:calc(var(--fw) * var(--fh))}
+#p2 .rail button{width:calc(.75 * var(--fh))}
 #p2 .rail .frame{overflow:clip;height:var(--fh);position:relative;aspect-ratio:auto}
-#p2 .rail .frame img{position:absolute;top:var(--start);left:0;width:100%;height:var(--imgH);max-height:none;object-fit:cover;object-position:center;clip-path:none}
+#p2 .rail .frame img{position:absolute;top:var(--start);left:var(--dx);width:var(--scale);height:var(--scale);max-width:none;max-height:none;object-fit:contain;filter:brightness(var(--light));clip-path:none}
 @media(max-width:720px){#p2 .rail{--fh:94vw}}
 :is(#group41,#group42,#group44) small{font-size:clamp(14px,1.2vw,18px);color:#173654}:is(#group41,#group42,#group44) small b{background:linear-gradient(transparent 65%,#ffcf60 65%)}
 #statsChoice:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94vw,760px);box-sizing:border-box;padding:14px 18px;background:#173654;color:white;z-index:1000;font:13px/1.6 sans-serif;box-shadow:0 3px 18px #0003}#statsChoice span{flex:1 1 300px}#statsChoice div{display:flex;gap:8px;margin-left:auto}#statsChoice a{color:#ffcf60}#statsChoice button{background:#ffcf60;color:#173654;padding:9px 18px}
@@ -162,25 +162,62 @@ if(!styleCodes[i])return ''
 let [code,desc,qty]=orders[styleCodes[i][Math.floor(j/2)]]
 return `<span class="order"><span>${desc}</span><span class="sku">${code}</span><span class="qty">${i===42||i===44?'补单数量':'订单数量'} <b>${qty.toLocaleString('en-US')} 条</b></span></span>`
 }
-const fits={
-155:[8,90],156:[10,92],167:[5,97],174:[4,97],175:[12,93],176:[6,94],177:[10,95],178:[7,96],179:[2,99],180:[2,99],
-157:[4,97],158:[3,97],159:[11,95],160:[3,99],161:[7,93],162:[6,96],163:[2,98],164:[3,98],
-165:[9,94],166:[11,92],168:[7,91],169:[4,89],170:[10,89],171:[5,87],172:[2,92],173:[1,91],
-181:[11,97],182:[4,98],192:[13,91],193:[13,94],195:[7,92],196:[13,98],197:[11,85],198:[11,94],
-199:[6,96],183:[6,96],185:[8.4,79.2],186:[11.2,88.4],187:[5,89],188:[10,94],189:[11.6,93.6],190:[8,95]}
+const denimFrames={
+"img-182.jpg":[9,191,178],
+"img-181.jpg":[18,191,176],
+"img-193.jpg":[25,190,198],
+"img-192.jpg":[17,192,198],
+"img-158.jpg":[10,190,202],
+"img-157.jpg":[8,190,204],
+"img-180.jpg":[7,193,205],
+"img-179.jpg":[10,190,203],
+"img-160.jpg":[8,190,202],
+"img-159.jpg":[13,196,204],
+"img-162.jpg":[14,190,202],
+"img-161.jpg":[12,188,205],
+"img-164.jpg":[8,192,202],
+"img-163.jpg":[9,192,204],
+"img-156.jpg":[15,192,190],
+"img-155.jpg":[13,181,194],
+"img-174.jpg":[7,193,203],
+"img-167.jpg":[6,192,205],
+"img-176.jpg":[9,191,198],
+"img-175.jpg":[11,195,202],
+"img-178.jpg":[13,192,201],
+"img-177.jpg":[13,198,202],
+"fit-173.jpg":[11,190,201],
+"fit-172.jpg":[9,190,200],
+"fit-171.jpg":[8,176,197],
+"fit-170.jpg":[10,185,202],
+"img-166.jpg":[14,191,168],
+"img-165.jpg":[16,189,169],
+"fit-169.jpg":[9,181,196],
+"fit-168.jpg":[13,184,202],
+"fit-183.jpg":[8,193,200],
+"fit-199.jpg":[9,192,197],
+"img-190.jpg":[12,191,202],
+"img-189.jpg":[19,193,202],
+"img-198.jpg":[21,189,198],
+"fit-197.jpg":[17,174,199],
+"fit-196.jpg":[19,189,185],
+"img-195.jpg":[14,182,180],
+"fit-188.jpg":[18,192,199],
+"fit-187.jpg":[10,180,190],
+"fit-186.jpg":[21,178,200],
+"fit-185.jpg":[17,159,203],
+};
 const patched=new Set([168,169,170,171,172,173,183,185,186,187,188,196,197,199])
 for(const list of Object.values(groups))list.forEach((f,j)=>{
  if(patched.has(+f.slice(4,-4)))list[j]=f.replace('img-','fit-')
 })
 function framing(f,i){
  if(!styleCodes[i])return ''
- const n=+f.slice(4,-4),[a,b]=fits[n]
- const ratio=({155:.745,167:.687,174:.691,175:.745,176:.731,177:.745,178:.769,179:.775,180:.769,157:.730,158:.651,160:.731,163:.701,164:.704,168:.758,170:.758,172:.758,182:.711,185:.742,186:.743,187:.751,189:.741,190:.758})[n]||.75
- const top=.25,bottom=n===189?1.4:[155,167,175,177].includes(n)?1:.28
- const cropH=Math.min(100-top-bottom,(b-a)*100/(i===41?93:90))
- const start=Math.max(top,Math.min((a+b-cropH)/2,100-bottom-cropH))
- const width=ratio*100/cropH*(n===160?.986:.994)
- return 'style="--fw:'+width.toFixed(5)+';--imgH:'+(10000/cropH).toFixed(4)+'%;--start:'+(-100*start/cropH).toFixed(4)+'%"'
+ // Waist and hem coordinates measured on 150 x 200 previews, plus background luminance.
+ const [waist,hem,light]=denimFrames[f]
+ const crop=Math.min(200,(hem-waist)/.925)
+ const start=Math.max(0,Math.min(200-crop,(waist+hem-crop)/2))
+ const size=20000/crop
+ return 'style="--scale:'+size.toFixed(4)+'%;--dx:'+((100-size)/2-(f==="fit-188.jpg"?1:0)).toFixed(4)+'%;--start:'+(-100*start/crop).toFixed(4)+'%;--light:'+(200/light).toFixed(4)+'"'
 }
 function styleLabel(i,j){return '款号 '+styleCodes[i][Math.floor(j/2)]+' · '+(j%2?'背面':'正面')}
 const artistNames={"raf-star-01.png": "于文文", "raf-star-02.jpg": "于文文", "raf-star-03.jpg": "于文文", "raf-star-04.jpg": "付辛博", "raf-star-05.jpg": "何与", "raf-star-06.jpg": "何与", "raf-star-07.jpg": "何与", "raf-star-08.jpg": "何与", "raf-star-09.jpg": "侯明昊", "raf-star-10.jpg": "刘也", "raf-star-11.jpg": "刘也", "raf-star-12.jpg": "刘学义", "raf-star-13.jpg": "刘炫廷", "raf-star-14.jpg": "刘耀文", "raf-star-15.png": "刘耀文", "raf-star-16.jpg": "唐九洲", "raf-star-17.jpg": "宋亚轩", "raf-star-18.jpg": "张胜希", "raf-star-19.jpg": "张远", "raf-star-20.jpg": "彭冠英", "raf-star-21.png": "宋亚轩", "raf-star-22.jpg": "敖瑞鹏", "raf-star-23.jpg": "敖瑞鹏", "raf-star-24.jpg": "早安", "raf-star-25.jpg": "李歌洋", "raf-star-26.jpg": "李歌洋", "raf-star-27.jpg": "杨旭文", "raf-star-28.jpg": "毕雯珺", "raf-star-29.jpg": "王栎鑫", "raf-star-30.jpg": "王栎鑫", "raf-star-31.jpg": "王栎鑫", "raf-star-32.jpg": "王栎鑫", "raf-star-33.jpg": "王栎鑫", "raf-star-34.jpg": "胡一天", "raf-star-35.jpg": "胡一天", "raf-star-36.jpg": "胡一天", "raf-star-37.jpg": "谢彬彬", "raf-star-38.jpg": "谢彬彬", "raf-star-39.jpg": "贺峻霖", "raf-star-40.jpg": "赖煜哲", "raf-star-41.jpg": "赖煜哲", "raf-star-42.jpg": "连淮伟", "raf-star-43.jpg": "陆柯燃", "raf-star-44.jpg": "陈楚生", "raf-star-45.jpg": "陈赫", "raf-star-46.jpg": "马嘉祺", "raf-star-47.jpg": "黄子弘凡", "raf-star-48.png": "黄子弘凡"}
